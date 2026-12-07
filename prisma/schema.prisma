@@ -11,3 +11,38 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  message Message[]
+  likedMessages Message[] @relation(name: "liked")
+  directmessagesend DirectMessage[] @relation(name: "send")
+  directmessagerec DirectMessage[] @relation(name: "rec")
+
+}
+
+model Channel {
+  id Int @id @default(autoincrement())
+  name String
+  message Message[]
+}
+
+model Message {
+  id Int @id @default(autoincrement())
+  content String
+  sender User @relation(fields: [senderId], references: [id])
+  senderId Int
+  channel Channel @relation(fields: [channelId], references: [id])
+  channelId Int
+  likedByUsers User[] @relation(name: "liked")
+}
+
+model DirectMessage {
+  id Int @id @default(autoincrement())
+  content String
+  sender User @relation(fields: [senderId], references: [id], name: "send")
+  senderId Int
+  reciver User @relation(fields: [reciverId], references: [id], name: "rec")
+  reciverId Int
+}
